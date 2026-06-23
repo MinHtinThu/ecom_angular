@@ -1,0 +1,77 @@
+.title { margin: 8px 0 16px; font-size: 18px; color: var(--muted); }
+.mode-toggle {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.mode-toggle label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+.table-card {
+  position: relative;
+  background: radial-gradient(120% 120% at 0% 0%, rgba(108,92,231,0.10), transparent), var(--panel);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text);
+  padding: 18px;
+  border-radius: 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.table-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(108,92,231,0.4);
+  box-shadow: 0 10px 30px rgba(108,92,231,0.2);
+}
+.status {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 12px rgba(46,204,113,0.8);
+}
+.status.occupied { background: #e74c3c; box-shadow: 0 0 12px rgba(231,76,60,0.8); }
+.status.cleaning { background: var(--warning); box-shadow: 0 0 12px rgba(243,156,18,0.8); }
+.name { font-weight: 700; margin-bottom: 4px; font-size: 1.5em; }
+.meta { color: var(--muted); font-size: 0.85em; margin-bottom: 8px; }
+.table-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.table-actions button {
+  flex: 1;
+  min-width: 70px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #10183a;
+  color: #eaeefb;
+  cursor: pointer;
+  transition: background .2s, transform .08s;
+}
+.table-actions button:hover {
+  background: #1c2549;
+  transform: translateY(-1px);
+}
+.table-actions button:active {
+  transform: translateY(0);
+}
+.table-actions button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.placeholder, .error { color: var(--muted); }

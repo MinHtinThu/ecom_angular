@@ -1,0 +1,25 @@
+<section>
+  <h2 class="title">Choose a Table</h2>
+  <div class="mode-toggle">
+    <label>
+      <input type="radio" name="mode" value="all" [(ngModel)]="mode" (change)="load()" /> All
+    </label>
+    <label>
+      <input type="radio" name="mode" value="assigned" [(ngModel)]="mode" (change)="load()" /> My Assigned
+    </label>
+  </div>
+  <div class="grid" *ngIf="!loading && !error">
+    <div class="card table-card" *ngFor="let t of tables">
+      <div class="status" [class.occupied]="t.status==='occupied'" [class.cleaning]="t.status==='cleaning'"></div>
+      <div class="name">{{ t.name }}</div>
+      <div class="meta">Status: {{ t.status }} • Assigned: {{ t.assigned_waiter_name ? t.assigned_waiter_name : (t.assigned_to != null ? (+t.assigned_to === +waiterIdSafe ? 'You' : t.assigned_to) : '—') }}</div>
+      <div class="table-actions">
+        <button (click)="openTable(t); $event.stopPropagation()">Select</button>
+        <button (click)="assign(t); $event.stopPropagation()" [disabled]="!waiterId">Assign</button>
+        <button (click)="unassign(t); $event.stopPropagation()" [disabled]="!waiterId">Unassign</button>
+      </div>
+    </div>
+  </div>
+  <div class="placeholder" *ngIf="loading">Loading tables...</div>
+  <div class="error" *ngIf="error">{{ error }}</div>
+</section>

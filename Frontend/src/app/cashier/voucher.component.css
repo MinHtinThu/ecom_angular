@@ -1,0 +1,15 @@
+.voucher h3 { color:#fb923c; margin:0 0 8px }
+.head { color:#fde68a; margin-bottom: 10px }
+.items { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden }
+.row { display:grid; grid-template-columns: 1fr 120px 120px 140px; gap: 8px; padding: 10px 12px; align-items:center }
+.row.h { background: rgba(255,255,255,0.05); font-weight: 600; color: #fbbf24 }
+.row:not(.h):hover { background: rgba(251,146,60,0.10) }
+.row input { width: 80px; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(251,146,60,0.35); background: rgba(120,53,15,0.6); color:#fff7ed }
+.calc { display:flex; gap: 18px; margin-top: 14px; align-items:flex-start; flex-wrap: wrap }
+.calc label { display:flex; flex-direction:column; gap:6px; color:#fde68a }
+.sum { margin-left:auto; min-width: 280px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px }
+.sum .total { color:#fbbf24; margin-top:8px }
+.actions { display:flex; gap: 12px; margin-top: 16px }
+button { padding: 10px 14px; border:0; border-radius: 10px; background: linear-gradient(135deg, #f97316, #fde047); color:#0b1220; font-weight:700; cursor:pointer; transition: transform .15s ease, box-shadow .15s }
+button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(245,158,11,0.35) }
+button.alt { background: linear-gradient(135deg, #fb7185, #f59e0b) }

@@ -1,0 +1,36 @@
+/* Global styles */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root{
+  --bg:#070b19;
+  --panel:#0b1230;
+  --text:#eaeefb;
+  --muted:#98a2b3;
+  --primary:#6c5ce7;
+  --accent:#00d2d3;
+}
+
+html, body { height:100%; }
+body { margin:0; font-family:'Poppins', sans-serif; background: radial-gradient(1200px 600px at 20% -10%, rgba(108,92,231,.12), transparent), var(--bg); color: var(--text); }
+
+button { font-family:'Poppins', sans-serif; }
+
+/* Cards */
+.card{background:var(--panel); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:16px; transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease; cursor:pointer}
+.card:hover{ transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.35); border-color: rgba(255,255,255,.16) }
+
+/* Nav links */
+.nav-link{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.08);color:var(--text);text-decoration:none;transition:background .2s ease, transform .05s}
+.nav-link:hover{background:rgba(255,255,255,.06)}
+.nav-link.disabled{opacity:.5;pointer-events:none}
+
+/* Buttons baseline */
+button{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:var(--panel);color:var(--text);cursor:pointer;transition: transform .08s ease, box-shadow .2s ease, background .2s ease}
+button:hover{background:#10183a}
+button:active{transform:translateY(1px)}
+
+/* Grid helpers if used */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.placeholder{color:var(--muted)}
+.muted{color:var(--muted)}
+

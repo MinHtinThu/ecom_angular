@@ -1,0 +1,11 @@
+.layout { min-height: 100vh; background: linear-gradient(135deg, #2a0f19, #1a0b0f); color: #f3e8ff; }
+header { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; position: sticky; top:0; backdrop-filter: blur(6px); background: rgba(42,15,25,0.7); border-bottom: 1px solid rgba(255,255,255,0.08) }
+header h2 { margin: 0; color: #fb7185; letter-spacing: 0.5px; }
+nav a { margin-right: 16px; color: #fcd34d; text-decoration: none; padding: 8px 12px; border-radius: 8px; transition: all .2s ease; }
+nav a:hover { background: rgba(251,146,60,0.18); color: #fdba74; transform: translateY(-1px); }
+nav a.active { background: rgba(253,186,116,0.2); color: #fbbf24; box-shadow: 0 0 0 1px rgba(251,191,36,0.25) inset; }
+.profile { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #fbcfe8 }
+.logout-btn { padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(251,113,133,0.3); background: rgba(251,113,133,0.1); color: #fb7185; font-weight: 600; cursor: pointer; transition: all .2s ease; }
+.logout-btn:hover { background: rgba(251,113,133,0.2); border-color: rgba(251,113,133,0.5); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(251,113,133,0.3); }
+.logout-btn:active { transform: translateY(0); }
+main { padding: 24px; }

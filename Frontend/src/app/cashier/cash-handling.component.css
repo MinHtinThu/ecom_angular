@@ -1,0 +1,9 @@
+.cash h3 { color:#f59e0b }
+.row { display:flex; gap: 16px; align-items:flex-end; flex-wrap: wrap }
+label { display:flex; flex-direction:column; color:#fde68a }
+input, select { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(251,146,60,0.45); background: rgba(120,53,15,0.6); color:#fff7ed }
+.change { margin-left:auto; color:#fb7185 }
+.actions { margin-top: 14px }
+button { padding:10px 14px; border-radius: 10px; border: 0; background: linear-gradient(135deg, #f97316, #fbbf24); color:#0b1220; font-weight:700; cursor:pointer }
+.ok { color:#fde68a }
+.err { color:#fecaca }

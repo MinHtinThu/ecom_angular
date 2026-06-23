@@ -1,0 +1,16 @@
+<header class="topbar">
+  <div class="brand">RestoPro</div>
+  <nav class="nav">
+    <a routerLink="/waiter/tables" class="nav-link">Tables</a>
+    <a routerLink="/waiter/overview" class="nav-link">My Orders</a>
+  </nav>
+  <div class="cart" [title]="'Items in cart: ' + cartCount()">
+    <span class="badge" *ngIf="cartCount()">{{ cartCount() }}</span>
+    <span class="total">${{ cartTotal() | number:'1.2-2' }}</span>
+    <span class="total" style="margin-left:10px;">{{ waiterName }}</span>
+    <button class="nav-link" (click)="logout()">Logout</button>
+  </div>
+</header>
+<main class="content">
+  <router-outlet />
+</main>

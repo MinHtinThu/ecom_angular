@@ -1,0 +1,51 @@
+<section class="shell" *ngIf="!loading; else loadingTpl">
+  <div class="filters">
+    <input class="search" placeholder="Search menu..." [ngModel]="search()" (ngModelChange)="search.set($event); applyFilter()" />
+    <div class="chips">
+      <button class="chip" [class.active]="activeCategory()==='all'" (click)="activeCategory.set('all'); applyFilter()">All</button>
+      <button class="chip" *ngFor="let c of categories" [class.active]="activeCategory()===c.id" (click)="activeCategory.set(c.id); applyFilter()">{{ c.name }}</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="menu-grid">
+      <button class="menu-card" *ngFor="let i of filteredItems()" (click)="add(i)">
+        <div class="price">{{ i.price | currency }}</div>
+        <div class="name">{{ i.name }}</div>
+        <div class="desc">{{ i.description }}</div>
+      </button>
+    </div>
+
+    <aside class="cart">
+      <h3>Table #{{ state.currentTableId() }}</h3>
+      <div class="cart-lines" *ngIf="state.cart().length; else emptyCart">
+        <div class="line" *ngFor="let l of state.cart()">
+          <div class="l-name">{{ l.name }}</div>
+          <div class="l-qty">
+            <button (click)="state.updateQty(l.item_id, -1)">-</button>
+            <span>{{ l.quantity }}</span>
+            <button (click)="state.updateQty(l.item_id, 1)">+</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input placeholder="Notes" [(ngModel)]="l.note" style="width:140px; padding:6px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:#0f1429; color:white;" />
+          </div>
+          <div class="l-total">{{ (l.price * l.quantity) | currency }}</div>
+          <button class="remove" (click)="state.removeFromCart(l.item_id)">×</button>
+        </div>
+      </div>
+      <ng-template #emptyCart>
+        <div class="muted">No items in cart</div>
+      </ng-template>
+      <div class="cart-footer">
+        <div class="sum">Total: {{ state.cartTotal() | currency }}</div>
+        <div style="display:flex; gap:8px;">
+          <button class="submit" [disabled]="!state.cart().length" (click)="submit()">Send to Kitchen</button>
+          <button class="submit" style="background:#e74c3c; color:white;" (click)="cancel()">Cancel</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+<ng-template #loadingTpl>
+  <div class="placeholder">Loading menu...</div>
+</ng-template>
